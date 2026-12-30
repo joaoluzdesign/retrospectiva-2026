@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026: minha retrospectiva | João Luz</title>
+<meta name="description" content="O ano em que passei a pagar tudo o que consumo com o suor do meu emprego.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="2026: minha retrospectiva">
+<meta property="og:description" content="O ano em que passei a pagar tudo o que consumo com o suor do meu emprego.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" type="image/svg+xml" href="simbolo.svg">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
+<style>
+/* Switzer instalada na máquina primeiro; quem não tem recebe pela Fontshare */
+@font-face{font-family:'Switzer Local';src:local('Switzer Regular'),local('Switzer-Regular');font-weight:400;font-style:normal}
+@font-face{font-family:'Switzer Local';src:local('Switzer Medium'),local('Switzer-Medium');font-weight:500;font-style:normal}
+@font-face{font-family:'Switzer Local';src:local('Switzer Semibold'),local('Switzer-Semibold');font-weight:600;font-style:normal}
+
+/* João Luz Design: Design System v1.1 */
+:root{
+  --ink:#0A0A0A;--slate:#3D3D3D;--steel:#6E6E6E;--ash:#A8A8A5;
+  --fog:#CFCFCC;--line:#E3E3E0;--bone:#F4F4F2;--paper:#FFFFFF;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --s7:48px;--s8:64px;--s9:96px;--s10:128px;--s11:160px;
+  --font:'Switzer Local','Switzer',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,0,0,1);--fast:150ms;--base:240ms;--slow:400ms;
+  --max:1440px;--gutter:32px;--margin:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font);background:var(--paper);color:var(--ink);
+  font-size:18px;line-height:1.55;letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;font-synthesis:none;
+}
+em,i,cite,address{font-style:normal}
+cite{font-weight:600}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+::selection{background:var(--ink);color:var(--paper)}
+
+.d1{font-size:clamp(44px,7vw,84px);font-weight:500;line-height:.94;letter-spacing:-.045em;text-wrap:balance}
+.d2{font-size:clamp(32px,4.4vw,56px);font-weight:500;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+.t1{font-size:clamp(26px,3vw,36px);font-weight:500;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.t2{font-size:24px;font-weight:500;line-height:1.22;letter-spacing:-.025em;text-wrap:pretty}
+.h1{font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.018em}
+.sm{font-size:13.5px;line-height:1.55;letter-spacing:0;color:var(--steel)}
+.muted{color:var(--steel)}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--margin)}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter)}
+.side{grid-column:1/5}
+.body{grid-column:5/12}
+.prose{max-width:64ch}
+.prose p+p{margin-top:var(--s5)}
+section{padding:var(--s9) 0;border-top:1px solid var(--line)}
+
+/* Topo */
+.top{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);height:64px}
+.brand{display:flex;align-items:center;gap:var(--s3);font-size:13.5px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.brand svg{width:24px;height:24px}
+.top ul{display:flex;gap:var(--s5);list-style:none}
+.top li a{display:block;padding:var(--s3) 0;font-size:13.5px;letter-spacing:0;color:var(--steel);text-decoration:none;transition:color var(--fast) var(--ease)}
+.top li a:hover{color:var(--ink)}
+
+/* Capa */
+.cover{padding:var(--s10) 0 var(--s9);border:0}
+.cover h1{max-width:12ch}
+.cover .lead{margin-top:var(--s6);max-width:34ch}
+.shift{width:100%;margin-top:var(--s9);border-collapse:collapse;text-align:left}
+.shift th,.shift td{border-top:1px solid var(--line);padding:var(--s4) var(--gutter) var(--s4) 0;vertical-align:top;font-weight:400}
+.shift thead td{border-top-color:var(--ink)}
+.shift thead th{border-top:1px solid var(--ink);font-size:19px;font-weight:600;letter-spacing:-.018em}
+.shift tbody th{width:24%;color:var(--steel)}
+.shift tbody td{width:38%}
+.shift td:nth-child(2){color:var(--steel)}
+.shift td:last-child{font-weight:500}
+
+/* Gráfico do ano */
+.chart-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s6);margin-bottom:var(--s8)}
+.chart-head p{max-width:44ch;color:var(--steel)}
+.chart{position:relative;list-style:none;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);height:360px;border-bottom:1px solid var(--ink)}
+.chart li{height:100%}
+.chart a{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-decoration:none;position:relative}
+.chart b{font-size:24px;font-weight:500;line-height:1;letter-spacing:-.025em;margin-bottom:var(--s2);color:var(--steel);transition:color var(--fast) var(--ease)}
+.chart i{display:block;height:calc(var(--v)*3.2px);background:var(--fog);transition:background var(--base) var(--ease)}
+.chart .up i{background:var(--ink)}
+.chart .up b,.chart a:hover b{color:var(--ink)}
+.chart a:hover i{background:var(--slate)}
+.months{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s4);margin-top:var(--s3);font-size:13.5px;letter-spacing:0;color:var(--steel)}
+.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s6)}
+.key span{display:inline-flex;align-items:center;gap:var(--s2)}
+.key span::before{content:"";width:12px;height:12px;background:var(--fog)}
+.key .up::before{background:var(--ink)}
+
+/* Meses */
+.part-head{margin-bottom:var(--s8)}
+.part-head p{margin-top:var(--s5);max-width:52ch;color:var(--steel)}
+.month{border-top:1px solid var(--line);padding:var(--s6) 0 var(--s8)}
+.month:last-child{padding-bottom:0}
+.month .side>div{position:sticky;top:var(--s9);display:flex;align-items:baseline;gap:var(--s4)}
+.month .side span{font-size:24px;letter-spacing:-.025em;color:var(--steel)}
+
+/* Dinheiro */
+.fund{margin:var(--s8) 0;list-style:none}
+.fund li{padding:var(--s4) 0;border-top:1px solid var(--line)}
+.fund div{display:flex;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s3)}
+.fund i{display:block;height:8px;width:calc(var(--v)*1%);background:var(--fog)}
+.fund .now{font-weight:600}
+.fund .now i{background:var(--ink)}
+.wish{width:100%;border-collapse:collapse;text-align:left;margin:var(--s5) 0 var(--s8)}
+.wish th,.wish td{padding:var(--s4) var(--s5) var(--s4) 0;border-top:1px solid var(--line);vertical-align:top;font-weight:400}
+.wish thead th{font-size:13.5px;letter-spacing:0;color:var(--steel);border-top-color:var(--ink)}
+.wish tbody th{font-weight:600}
+.wish td:nth-child(2){white-space:nowrap}
+.wish td:last-child{padding-right:0;color:var(--steel)}
+
+/* Lugares */
+.places{list-style:none;columns:3;column-gap:var(--gutter);margin-top:var(--s5)}
+.places li{break-inside:avoid;padding:var(--s3) 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45;letter-spacing:0}
+
+/* Derrotas: a única inversão da página */
+.losses{background:var(--ink);color:var(--paper);border:0}
+.losses ::selection{background:var(--paper);color:var(--ink)}
+.losses ol{list-style:none;counter-reset:n}
+.losses ol li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;padding:var(--s5) 0;border-top:1px solid var(--slate)}
+.losses ol li::before{content:counter(n);color:var(--ash)}
+.losses .prose{margin-top:var(--s7);color:var(--fog)}
+
+/* Realizações */
+.wins{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gutter);margin-top:var(--s7)}
+.wins li{counter-increment:n;display:grid;grid-template-columns:48px 1fr;padding:var(--s5) 0 var(--s6);border-top:1px solid var(--line)}
+.wins li::before{content:counter(n);color:var(--steel);font-weight:400;font-size:18px;letter-spacing:0;line-height:29px}
+.wins small{display:block;margin-top:var(--s3);font-size:15px;line-height:1.65;letter-spacing:0;color:var(--steel);font-weight:400}
+.wins li:last-child{grid-column:1/-1;border-top-color:var(--ink);padding:var(--s6) 0 0}
+
+/* Números */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin:var(--s7) 0}
+.pair div{background:var(--paper);padding:var(--s5)}
+.pair p{margin-top:var(--s3);font-size:15px;line-height:1.65;letter-spacing:0;color:var(--steel)}
+
+/* 2027 */
+.next{background:var(--bone)}
+.next ul{list-style:none;margin-bottom:var(--s7)}
+.next ul li{padding:var(--s5) 0;border-top:1px solid var(--fog)}
+.end{padding:var(--s11) 0}
+.end .d2{max-width:22ch}
+footer{border-top:1px solid var(--line);padding:var(--s6) 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s3)}
+
+/* Entrada da capa: opacidade e 8px, intervalo de 60ms */
+@media(prefers-reduced-motion:no-preference){
+  .cover .in{animation:in var(--slow) var(--ease) both}
+  .cover .in:nth-child(2){animation-delay:60ms}
+  .cover .in:nth-child(3){animation-delay:120ms}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+@media(max-width:1000px){
+  :root{--margin:24px;--gutter:16px}
+  .top nav{overflow-x:auto;scrollbar-width:none}
+  .top ul{gap:var(--s4)}
+  .top li a{white-space:nowrap}
+  .side,.body{grid-column:1/-1}
+  .side{margin-bottom:var(--s5)}
+  section{padding:var(--s8) 0}
+  .cover{padding:var(--s8) 0}
+  .shift{margin-top:var(--s8)}
+  .month .side>div{position:static;justify-content:space-between}
+  .places{columns:2}
+  .end{padding:var(--s9) 0}
+}
+@media(max-width:640px){
+  .brand span{display:none}
+  .chart-head{display:block;margin-bottom:var(--s7)}
+  .chart-head p{margin-top:var(--s4)}
+  .chart,.months{column-gap:var(--s1)}
+  .chart{height:260px}
+  .chart i{height:calc(var(--v)*2.4px)}
+  .chart b{font-size:13.5px;letter-spacing:0;text-align:center}
+  .months{font-size:12px;text-align:center}
+  .shift thead{display:none}
+  .shift tr{display:block;border-top:1px solid var(--line);padding:var(--s4) 0}
+  .shift tbody th,.shift tbody td{display:block;width:auto;border:0;padding:0}
+  .shift tbody th{font-weight:600;color:var(--ink);margin-bottom:var(--s2)}
+  .shift td::before{content:attr(data-l) ": ";font-weight:400;color:var(--steel)}
+  .wish thead{display:none}
+  .wish tr{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--line);padding:var(--s4) 0}
+  .wish tbody th,.wish tbody td{border:0;padding:0}
+  .wish td:last-child{grid-column:1/-1;margin-top:var(--s1)}
+  .wins{grid-template-columns:1fr}
+  .wins li,.losses ol li{grid-template-columns:32px 1fr}
+  .pair{grid-template-columns:1fr}
+}
+@media print{.top{position:static}.month .side>div{position:static}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 356 356"><path fill="currentColor" d="M301.69.07h-123.69v-.07H54.54C49.08,30.46,31.57,49.33.07,54.31v123.69h-.07v123.46c30.46,5.47,49.33,22.98,54.31,54.47h123.69v.07h123.46c5.47-30.46,22.98-49.33,54.47-54.31v-123.69h.07V54.54c-30.46-5.47-49.33-22.98-54.31-54.47ZM275.79,206.76c6.28,25.33,13.22,50.54,19.59,75.88,2.78,11.05-1.54,15.46-12.41,12.77-28.68-7.16-57.79-13.16-85.74-22.52-6.77-2.26-13.09-2.92-19.23-2.64v-.24c-9.96.14-19.1,3.41-28.76,5.79-25.33,6.28-50.54,13.22-75.88,19.59-11.05,2.78-15.46-1.54-12.77-12.41,7.16-28.68,13.16-57.79,22.52-85.74,2.26-6.77,2.92-13.09,2.64-19.23h.24c-.14-9.96-3.41-19.1-5.79-28.76-6.28-25.33-13.22-50.54-19.59-75.88-2.78-11.05,1.54-15.46,12.41-12.77,28.68,7.16,57.79,13.16,85.74,22.52,6.77,2.26,13.09,2.92,19.23,2.64v.24c9.96-.14,19.1-3.41,28.76-5.79,25.33-6.28,50.54-13.22,75.88-19.59,11.05-2.78,15.46,1.54,12.77,12.41-7.16,28.68-13.16,57.79-22.52,85.74-2.26,6.77-2.92,13.09-2.64,19.23h-.24c.14,9.96,3.41,19.1,5.79,28.76Z"/></symbol></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="João Luz, voltar ao início"><svg aria-hidden="true"><use href="#mark"/></svg><span>João Luz</span></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a href="#ano">O ano</a></li>
+        <li><a href="#dinheiro">Dinheiro</a></li>
+        <li><a href="#pessoas">Pessoas</a></li>
+        <li><a href="#derrotas">Derrotas</a></li>
+        <li><a href="#realizacoes">Realizações</a></li>
+        <li><a href="#2027">2027</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="cover">
+  <div class="wrap">
+    <h1 class="d1 in">2026: minha retrospectiva</h1>
+    <p class="t2 lead in">2026 foi o ano em que passei a pagar tudo o que consumo com o suor do meu emprego.</p>
+    <table class="shift in">
+      <thead><tr><td></td><th scope="col">Em janeiro</th><th scope="col">Em dezembro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Trabalho</th><td data-l="Janeiro">Procurava um trabalho sustentável</td><td data-l="Dezembro">Carteira assinada como designer numa consultoria de branding em Alphaville</td></tr>
+        <tr><th scope="row">Casa</th><td data-l="Janeiro">Morava na casa da minha avó</td><td data-l="Dezembro">Moro sozinho no centro de São Paulo</td></tr>
+        <tr><th scope="row">Faculdade</th><td data-l="Janeiro">Curso trancado</td><td data-l="Dezembro">3º semestre de Marketing concluído</td></tr>
+        <tr><th scope="row">Reserva</th><td data-l="Janeiro">Meta escrita de R$ 22.200</td><td data-l="Dezembro">R$ 6 mil na reserva de emergência</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap cols">
+    <div class="body prose"><p>Este texto junta o que eu fiz, mês a mês, a partir das minhas notas: as metas mensais, a agenda e a gestão financeira. Não é um balanço de produtividade. É para eu lembrar do que construí, do que perdi e de quem eu fui aos 19 e aos 20 anos.</p></div>
+  </div>
+</section>
+
+<section id="ano">
+  <div class="wrap">
+    <div class="chart-head">
+      <h2 class="d2">Cumpri, em média, 55% das metas</h2>
+      <p>Quanto das metas de cada mês eu cumpri, em porcentagem. Toque em um mês para ler o que aconteceu.</p>
+    </div>
+    <ol class="chart">
+      <li><a href="#janeiro" aria-label="Janeiro, 54%" style="--v:54"><b>54</b><i></i></a></li>
+      <li><a href="#fevereiro" aria-label="Fevereiro, 50%" style="--v:50"><b>50</b><i></i></a></li>
+      <li><a href="#marco" aria-label="Março, 46%" style="--v:46"><b>46</b><i></i></a></li>
+      <li class="up"><a href="#abril" aria-label="Abril, 86%" style="--v:86"><b>86</b><i></i></a></li>
+      <li class="up"><a href="#maio" aria-label="Maio, 56%" style="--v:56"><b>56</b><i></i></a></li>
+      <li><a href="#junho" aria-label="Junho, 38%" style="--v:38"><b>38</b><i></i></a></li>
+      <li><a href="#julho" aria-label="Julho, 41%" style="--v:41"><b>41</b><i></i></a></li>
+      <li class="up"><a href="#agosto" aria-label="Agosto, 81%" style="--v:81"><b>81</b><i></i></a></li>
+      <li><a href="#setembro" aria-label="Setembro, 34%" style="--v:34"><b>34</b><i></i></a></li>
+      <li><a href="#outubro" aria-label="Outubro, 50%" style="--v:50"><b>50</b><i></i></a></li>
+      <li class="up"><a href="#novembro" aria-label="Novembro, 75%" style="--v:75"><b>75</b><i></i></a></li>
+      <li><a href="#dezembro" aria-label="Dezembro, 50% até o dia 30" style="--v:50"><b>50</b><i></i></a></li>
+    </ol>
+    <div class="months" aria-hidden="true"><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div>
+    <p class="key sm"><span class="up">Acima da média de 55%</span><span>Abaixo da média</span></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Janeiro a março: o chão</h2>
+      <p>O primeiro trimestre foi de base: achar trabalho, voltar a produzir e deixar tudo pronto para o que viria em abril.</p>
+    </div>
+    <article class="month cols" id="janeiro">
+      <div class="side"><div><h3 class="t1">Janeiro</h3><span>54%</span></div></div>
+      <div class="body prose"><p>Em janeiro cumpri o que dependia só de mim. Publiquei projetos no portfólio (Mindset e Tubirito), produzi conteúdo para o perfil profissional e, a meta mais importante do mês, encontrei um novo trabalho sustentável. Li <cite>Maus</cite>, mas treinei apenas 2 dos 20 dias previstos. Assisti a dois encontros da EBAC, sobre direção e sobre os detalhes de um filme, e fui ao dentista, num tratamento que se estendeu até março.</p></div>
+    </article>
+    <article class="month cols" id="fevereiro">
+      <div class="side"><div><h3 class="t1">Fevereiro</h3><span>50%</span></div></div>
+      <div class="body prose"><p>Em fevereiro li <cite>Vida de agência</cite> e fui ao Bloquinho dos Veteranos da Fatec Sebrae, no dia 14. No dia 16 fui trabalhar presencialmente em Alphaville para finalizar o projeto do Edgard. Perdi o aniversário da Mariana por causa de um compromisso de família, e o Super Mario Symphony e o encontro com a Ana foram cancelados.</p><p>No dia 24 participei da apresentação da Atlética na Fatec, e no dia 28 fiz uma maratona de <cite>Spider Noir</cite> com o Thiago.</p></div>
+    </article>
+    <article class="month cols" id="marco">
+      <div class="side"><div><h3 class="t1">Março</h3><span>46%</span></div></div>
+      <div class="body prose"><p>Em março comprei um tênis novo, li <cite>Neuromancer</cite> e comecei o curso Nexus, do Marcelo Kimura, sem concluir. Não comecei a estudar para o vestibular da Fatec Sebrae.</p><p>O mês teve três marcos de carreira: o Workshop Agências Lucrativas, no Hotel Pullman, no dia 7; o exame para assinar a CLT em Alphaville, no dia 24; e o Workshop Designer de Marcas, no dia 28, das 9h às 17h.</p><p>No dia 22 fui a Cajamar fazer o teste do apartamento onde eu moraria. Também não fui a uma visita a um imóvel no dia 8 por cansaço.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Abril a junho: carteira assinada e apartamento</h2>
+      <p>O segundo trimestre foi o que mais mudou a minha vida prática.</p>
+    </div>
+    <article class="month cols" id="abril">
+      <div class="side"><div><h3 class="t1">Abril</h3><span>86%</span></div></div>
+      <div class="body prose"><p>Em abril comecei a trabalhar com carteira assinada como designer na Asoma e passei a morar sozinho, no apartamento de Cajamar. Foi também o melhor mês da primeira metade do ano.</p><p>Li <cite>Enviesados</cite>, comecei a estudar para o vestibular da Fatec Sebrae, voltei a produzir conteúdo para o João Luz Design, consertei o Siena e a Sprinter e entreguei o projeto da Paloma. No dia 8 subi ao palco na Festec para falar de empreendedorismo e intraempreendedorismo.</p><p>Ficaram de fora os 18 dias de exercício, a conclusão do Nexus e os R$ 3 mil em projetos externos à Asoma.</p></div>
+    </article>
+    <article class="month cols" id="maio">
+      <div class="side"><div><h3 class="t1">Maio</h3><span>56%</span></div></div>
+      <div class="body prose"><p>Fechei R$ 7.320 em novos projetos, contra uma meta de R$ 3.000, treinei as 16 vezes que tinha prometido e deixei o cenário pronto para quitar o cartão da Caixa. Conheci uma pessoa nova.</p><p>Não cumpri a leitura (faltaram 87 páginas de <cite>Ansiedade e Criatividade</cite> e comecei <cite>Coisa de Rico</cite>), as horas de estudo de branding e design, o crescimento do perfil e o sono antes das 23h. Mudei o método de prospecção em vez de insistir em contatar os 20 potenciais clientes.</p></div>
+    </article>
+    <article class="month cols" id="junho">
+      <div class="side"><div><h3 class="t1">Junho</h3><span>38%</span></div></div>
+      <div class="body prose"><p>Junho foi o mês mais fraco do semestre. Não fechei o contrato de R$ 3 mil ou mais e li só 0,7 dos três livros que queria. Entreguei a identidade visual da SOS Agency no dia 7. No dia 28 fiz o vestibular da Fatec Sebrae.</p><p>Entre um e outro, a Copa do Mundo: a estreia do Brasil em Francisco Morato, o jogo contra o Haiti em Jundiaí, o jogo contra a Escócia em Cajamar e o jogo contra o Japão em Alphaville. Fui ao Matsuri em Jundiaí, a uma festa junina, ao show do Morro Fuji e ao show da banda do Nick.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Julho e agosto: o semestre e a mudança para São Paulo</h2>
+      <p>Julho foi o mês da aprovação, e agosto foi o mês em que arrumei a vida para o que vinha depois.</p>
+    </div>
+    <article class="month cols" id="julho">
+      <div class="side"><div><h3 class="t1">Julho</h3><span>41%</span></div></div>
+      <div class="body prose"><p>Em julho passei no vestibular da Fatec Sebrae, saí na lista de aprovados e fiz a matrícula antes do último dia, 17/07, e assim voltei à graduação depois de um semestre com o curso trancado.</p><p>Fui ao Go Fest, no Ibirapuera, nos dias 11 e 12, na comemoração de 10 anos de Pokémon GO, e passei o fim de semana de 18 e 19 em Jundiaí, com reides de Raichu. No dia 4 participei de uma extração de marca de agência, em Alphaville. No dia 25 fui ao Arraiá da Família Luz, em Cotia.</p><p>Treinei 13 dos 20 dias previstos, mas dormi antes das 23h em pouquíssimos dias, não publiquei os três projetos no portfólio e não fechei o projeto de R$ 10 mil que eu queria atrair.</p></div>
+    </article>
+    <article class="month cols" id="agosto">
+      <div class="side"><div><h3 class="t1">Agosto</h3><span>81%</span></div></div>
+      <div class="body prose"><p>Agosto foi o mês mais organizado do ano. Comecei o 3º semestre no dia 3 e não faltei a nenhuma aula, 20 de 21 dias. Participei dos dois eventos da Atlética, a apresentação para os novos alunos, no dia 10, e a recepção dos calouros, no dia 28. Comprei duas calças, camisas e um sapato sociais, para ter mais conforto e melhorar a imagem que passo.</p><p>Fiz 30 flexões por dia em 24 dos 27 dias previstos. Passei o Dia dos Pais com o meu pai, reuni os R$ 360 que faltavam para repor a reserva de emergência e comecei <cite>Admirável Mundo Novo</cite>. Perdi uma reunião por não ter acordado a tempo, e o MLS Festival por falta de grana, tempo e disposição.</p><p>O centro do mês foi a mudança. Escolhi o dia 29, ganhei o colchão da Vó Sandra, fiz o inventário dos meus objetos, levei tudo em sacolas e pesquisei onde seriam as compras, a academia e a barbearia. No sábado 29 de manhã me mudei para o centro de São Paulo, e à noite de domingo ainda apresentei a direção criativa do Nest, online.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Setembro: o mês mais difícil</h2>
+      <p>Foi o pior mês do ano pelas metas e o que mais me ensinou sobre o meu jeito de trabalhar.</p>
+    </div>
+    <article class="month cols" id="setembro">
+      <div class="side"><div><h3 class="t1">Setembro</h3><span>34%</span></div></div>
+      <div class="body prose"><p>Eu acabava de me mudar, estava cansado, um projeto grande atrasou e tudo o que era hábito caiu: deitar antes das 23h30 (0,2 do previsto), os exercícios em casa (zero) e a publicação do Vesso no Behance (zero).</p><p>O atraso tomou o mês. No dia 6 cancelei a ida ao Go Fest, em Jundiaí, e a apresentação da identidade visual do Nest, para ficar em casa trabalhando. Perdi também o churrasco de aniversário do Renan, no dia 12, porque acordei tarde, estava atrasado no projeto e sem grana.</p><p>Saí dele com três pedidos para os próximos projetos: uma conversa de alinhamento antes de começar, o critério sensorial fechado antes do desenho e um prazo real definido de saída.</p><p>Houve vitórias no meio disso. Entreguei o projeto do Nest, enviei a proposta para o ExitLag antes do dia 10, depois do briefing do dia 4, e fui à Bienal do Livro. No dia 5 tive de sair por causa do tumulto e não comprei nenhum livro, mas voltei no último dia, 13/09, com o Mathias, e a meta dos livros ficou cumprida. Neste mês também decidi tirar da minha carteira os trabalhos extras de baixa margem, que me sobrecarregavam, para focar na Asoma e na faculdade.</p><p>O mês ainda teve o show de 10 anos do BK no Allianz Parque (dia 19), o Festival de Gastronomia do Japão com o Franco (dia 26) e o aniversário do Felipe, em Francisco Morato (dia 27).</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Outubro: 20 anos, Marcante Experience e Imersão</h2>
+      <p>Outubro teve poucas metas e muito trabalho de verdade.</p>
+    </div>
+    <article class="month cols" id="outubro">
+      <div class="side"><div><h3 class="t1">Outubro</h3><span>50%</span></div></div>
+      <div class="body prose"><p>Fiz 20 anos no dia 19, com pizza em Francisco Morato, com a minha vó e o meu pai.</p><p>As duas metas do mês eram foco e atenção no trabalho, e as duas foram cumpridas: o Marcante Experience e a Imersão Ecossistema do Lucro. O Marcante Experience teve o Content Day, no dia 8, na Casa do Storytelling, e o Day Golf e o Paparoto, no dia 9. A Imersão aconteceu de 16 a 18, em Barueri.</p><p>A meta de controlar os gastos e não tirar mais dinheiro da reserva não foi cumprida. Também não passei na seleção da próxima fase do CRC Itaú, entre os dias 21 e 25.</p><p>No resto do mês estive em Jundiaí nos dois turnos das eleições, conversei com o Guilherme sobre o uso de IA no design, fui ao Festival de Publicidade e Propaganda de Gramado, na ESPM, no dia 26, e almocei com o Palma e o Biel no dia 31. O ingresso do show da Budah esgotou antes de eu conseguir comprar. Fiz o planejamento do exame de línguas da Fatec (espanhol e a negociação com a professora de inglês), que acabou ficando para o semestre seguinte.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Novembro: o mês de fechar coisas</h2>
+      <p>Novembro foi o mês que mais fechou ciclos.</p>
+    </div>
+    <article class="month cols" id="novembro">
+      <div class="side"><div><h3 class="t1">Novembro</h3><span>75%</span></div></div>
+      <div class="body prose"><p>Concluí o semestre da faculdade, com a apresentação do PI3 no dia 11, o trabalho de Ética no dia 16 e as provas P2 entre os dias 23 e 28.</p><p>No trabalho, entre os dias 5 e 18 redesenhei o Marcante Club, com logo, brasão, padronagem e design system. Fora da Asoma, desenhei três versões da capa do livro do Leonardo França.</p><p>Na vida pessoal, tirei a foto em frente ao Theatro Municipal e fechei o item da bucket list de morar em São Paulo. Li dois livros, a autobiografia da Rita Lee e <cite>Fahrenheit 451</cite>. Guardei a parcela do meu 13º na reserva e cerca de R$ 480 dos R$ 600 que eu queria guardar.</p><p>O mês sem álcool terminou em 25 dos 30 dias: cinco ocasiões, o aniversário do Igor, um fim de semana com o meu pai, um samba com a Ana, a Phrenesi com o Léo, um passeio com o Franco no Ibirapuera e o churrasco do Marcante.</p><p>O mês teve ainda a inauguração da Bevê Brand, o TCC do meu pai que fui buscar na biblioteca do Mackenzie, a Área Selvagem de Pokémon GO no Ibirapuera, a confraternização do Marcante Club e, para fechar, o show do Febre 90’s no Cine Joia, no dia 28.</p></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="part-head">
+      <h2 class="d2">Dezembro: o fechamento</h2>
+      <p>O mês tem mais vida do que meta batida.</p>
+    </div>
+    <article class="month cols" id="dezembro">
+      <div class="side"><div><h3 class="t1">Dezembro</h3><span>50% até o dia 30</span></div></div>
+      <div class="body prose"><p>O Natal com os Luz já está cumprido. O ano novo com os Tolentino fecha o mês.</p><p>O que não saiu: a reserva ficou em R$ 6 mil, e não nos R$ 10 mil que eu queria, porque tirei bastante dinheiro dela e não repus. Atualizar o portfólio (Behance, vídeos para o Instagram e uma landing page própria) também ficou aberto. Estou lendo <cite>O homem do castelo alto</cite>, com a meta de três livros em 0,35.</p><p>O que saiu: fui ao SIB 2026, o International Branding Summit, nos dias 5 e 6, no Meliá Ibirapuera, e ao show do Sotam, no Bloco dos Apaixonados, no dia 5, no Anália Hall. Um vídeo meu sobre colher frutas viralizou no Instagram. Troquei o Holy Burger com o Palma e a ida à Mirá Padaria por uma sessão de autógrafos do Emicida em Jundiaí, nos dias 12 e 13. Fui ao show do BK em Campinas, no dia 18, e ao cinema com o SGM, no dia 19, para ver <cite>Vingadores: Doutor Destino</cite>.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="dinheiro">
+  <div class="wrap cols">
+    <div class="side"><h2 class="t1">Dinheiro: o que construí e o que aprendi</h2></div>
+    <div class="body">
+      <div class="prose">
+        <p>Em 2026 aprendi como uma reserva de emergência deve ser montada por um adulto funcional, e terminei o ano com R$ 6 mil nela, bem abaixo do que eu havia escrito como meta, mas com a minha renda e as minhas contas funcionando sem ajuda de ninguém.</p>
+        <p>Quitei uma dívida de mais de R$ 4 mil, resultado de um acidente de carro. Em maio fechei R$ 7.320 em novos projetos num único mês. Em agosto repus R$ 360 na reserva, em novembro guardei a parcela do meu 13º e cerca de R$ 480 de R$ 600. Em dezembro tirei dinheiro da reserva e não repus.</p>
+      </div>
+      <ul class="fund" aria-label="Reserva atual comparada às três metas">
+        <li class="now"><div><span>Reserva em dezembro</span><span>R$ 6 mil</span></div><i style="--v:19"></i></li>
+        <li><div><span>Meta mínima</span><span>R$ 7.897,90</span></div><i style="--v:25"></i></li>
+        <li><div><span>Meta parcial</span><span>R$ 15.795,82</span></div><i style="--v:50"></i></li>
+        <li><div><span>Meta total</span><span>R$ 31.591,65</span></div><i style="--v:100"></i></li>
+      </ul>
+      <h3 class="h1">Como terminaram os cinco desejos financeiros de 2026</h3>
+      <table class="wish">
+        <thead><tr><th scope="col">Desejo</th><th scope="col">Valor</th><th scope="col">O que aconteceu</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Reserva de emergência</th><td>R$ 1.500</td><td>Passei dos R$ 6 mil</td></tr>
+          <tr><th scope="row">Conserto do Prisma</th><td>R$ 1.200</td><td>Não consegui ajudar a minha mãe</td></tr>
+          <tr><th scope="row">Curso de especialização</th><td>R$ 2.000</td><td>Não fiz. Meu repertório cresceu, a técnica nem tanto</td></tr>
+          <tr><th scope="row">Viagem para outro estado</th><td>R$ 4.000</td><td>Não viajei. O mais longe que fui foi o Jabaquara</td></tr>
+          <tr><th scope="row">Entrada do carro</th><td>R$ 13.500</td><td>Não dei. Transporte público pelos próximos 3 anos</td></tr>
+        </tbody>
+      </table>
+      <div class="prose"><p>A decisão do carro foi consciente. Mudei para São Paulo de forma meio inesperada e nada planejada, e hoje um carro não seria um ativo justo na minha rotina. Também tive acidentes com o Astra e com o 300C, e o único carro que conduzi sem problema nenhum foi a BMW X1 nova do meu pai.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pessoas">
+  <div class="wrap cols">
+    <div class="side"><h2 class="t1">Pessoas, shows e rolês</h2></div>
+    <div class="body">
+      <div class="prose">
+        <p class="t2">A maior mudança do ano não estava em nenhuma planilha: conheci a garota dos meus sonhos, que se encaixa em todos os critérios que eu tinha definido para um par ideal.</p>
+        <p>Em setembro eu me via dividido entre trabalho e faculdade, sem conversar com ninguém, e queria mudar essa situação. Em dezembro mudei.</p>
+        <p>A família esteve no ano inteiro. Fui ao aniversário do Davi, da Vó Sandra, do meu pai e da minha irmã, ao Dia das Mães e ao Dia dos Pais, ao Arraiá da Família Luz, em Cotia, e ao Natal com os Luz. O ano novo é com os Tolentino. Perdi um aniversário por causa de um compromisso de família e cheguei atrasado ao do meu tio Cininho, por causa da chuva.</p>
+        <p>As amizades apareceram em rolês pequenos. Com o Thiago, as maratonas de <cite>Spider Noir</cite> e o <cite>Homem-Aranha 4</cite>. Com o Franco, o Festival do Japão e o passeio no Ibirapuera. Com o Mathias, o último dia da Bienal. Com o Palma e o Biel, o almoço no Jota Burger. Com o Léo, a Phrenesi. Com o Nicolas, uma cerveja em Jundiaí. Também houve o Pokémon GO, que me levou ao Go Fest, à Área Selvagem e a reides em Jundiaí.</p>
+        <p>Fui a quatro shows de rap: os 10 anos do BK no Nubank Parque, o Sain na Casa 119, o Febre 90’s no Cine Joia e o Sotam no Anália Hall. Fui ainda ao show do Morro Fuji na Porta Maldita e ao do BK em Campinas.</p>
+      </div>
+      <h3 class="h1" style="margin-top:var(--s8)">18 rolês em São Paulo</h3>
+      <ul class="places">
+        <li>Pavilhão Japonês</li><li>Planetário do Ibirapuera</li><li>Porta Maldita</li><li>Da Mooca Pizza Shop</li><li>Go Fest</li><li>Paparoto Cucina</li><li>Federação Paulista de Golfe</li><li>Prainha Tamboré Beach Club</li><li>Fatz</li><li>Café por Elas</li><li>Phrenesi SP</li><li>Área Selvagem</li><li>Bella Paulista Padaria</li><li>Cine Joia</li><li>Anália Hall</li><li>Aconchegante Bar</li><li>Sebo Desculpe a Poeira</li><li>Lado Burger</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="losses" id="derrotas">
+  <div class="wrap cols">
+    <div class="side"><h2 class="t1">As derrotas, ditas sem enfeite</h2></div>
+    <div class="body">
+      <ol class="t2">
+        <li>Bati o Siena do meu tio num acidente bobo, por falta de controle do freio, indo à barbearia num sábado.</li>
+        <li>Tomei três bolos de uma mesma garota com quem eu queria sair e acabei tomando chuva no meio do Ibirapuera.</li>
+        <li>Saí com uma mulher que me deixou esperando duas horas depois do horário combinado.</li>
+        <li>Emprestei dinheiro a um amigo com boa intenção e fui enrolado para receber.</li>
+        <li>Engordei e perdi o progresso dos exercícios físicos que vinha fazendo.</li>
+      </ol>
+      <div class="prose">
+        <p>Houve outras perdas menores, que aparecem na agenda e nas metas. Não passei na seleção do CRC Itaú. O Behance ficou parado desde julho, com Antídra, Vesso e Marcante sem publicar. O sono antes das 23h não passou de 20% em nenhum dos meses em que registrei o resultado.</p>
+        <p>Deixei de ir ao menos a seis compromissos por cansaço, falta de grana ou falta de vontade, como a Farejada da Fatec, mesmo com o ingresso comprado, e o MLS Festival. E adiei o exame de línguas para o ano que vem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="realizacoes">
+  <div class="wrap">
+    <h2 class="d2">As 13 realizações da minha lista</h2>
+    <ol class="wins">
+      <li class="t2"><div>Consegui o meu primeiro emprego CLT, como designer gráfico numa consultoria de branding em Alphaville, Barueri.</div></li>
+      <li class="t2"><div>Saí da casa da minha avó e fui morar sozinho num apartamento.</div></li>
+      <li class="t2"><div>Voltei à graduação depois de um semestre com o curso trancado, passando de novo no vestibular.</div></li>
+      <li class="t2"><div>Mudei para o centro da cidade de São Paulo.</div></li>
+      <li class="t2"><div>Desenhei 9 projetos de identidade visual para empresas brasileiras.</div></li>
+      <li class="t2"><div>Desenhei 1 identidade visual para uma agência de intérpretes de ASL de Atlanta, na Geórgia, nos Estados Unidos.</div></li>
+      <li class="t2"><div>Quitei uma dívida de mais de R$ 4 mil, decorrente de um acidente de carro.</div></li>
+      <li class="t2"><div>Fui a 4 shows de rap: C&amp;R 10 anos do BK, Sain, Febre 90’s e Sotam.</div></li>
+      <li class="t2"><div>Desenhei a capa de um livro.</div></li>
+      <li class="t2"><div>Concluí o 3º semestre de Tecnologia em Marketing.</div></li>
+      <li class="t2"><div>Li 10 livros.<small>Maus, Vida de agência, Neuromancer, Enviesados, Coisa de Rico, Ansiedade e Criatividade, Admirável Mundo Novo, a autobiografia da Rita Lee, Fahrenheit 451 e O Caso dos Exploradores.</small></div></li>
+      <li class="t2"><div>Acumulei R$ 6 mil na reserva de emergência.</div></li>
+      <li class="d2"><div>Conheci a garota dos meus sonhos.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="numeros">
+  <div class="wrap cols">
+    <div class="side"><h2 class="t1">O que os números mostram</h2></div>
+    <div class="body">
+      <div class="prose"><p>A média das minhas metas mensais em 2026 foi 55%. Os melhores meses foram abril, agosto e novembro; os piores foram setembro, junho e julho. O que separa uns dos outros é o tipo de meta.</p></div>
+      <div class="pair">
+        <div><h3 class="h1">Cumpri quase sempre</h3><p>O que tinha data marcada e dependia só de mim: mudança, matrícula, vestibular, entregas, eventos e a reposição da reserva.</p></div>
+        <div><h3 class="h1">Falhei quase sempre</h3><p>O que exigia repetição diária ou dependia de outra pessoa: sono, exercício constante, portfólio, novos clientes e cobrança.</p></div>
+      </div>
+      <div class="prose">
+        <p>Isso diz algo sobre o formato das minhas metas, não sobre o meu caráter.</p>
+        <p>A leitura mostra isso bem. Escrevi metas de 2 e 3 livros por mês e marquei “não cumpri” quase todos os meses, mas li 10 livros no ano, cerca de 0,8 por mês, sem parar em nenhum período longo. O hábito existia. A meta estava acima dele.</p>
+        <p>A rotina explica o resto. Passo cerca de 4h20 por dia em trânsito entre casa, escritório e faculdade, o que torna a meta de dormir antes das 23h praticamente impossível de bater. Os meses em que consegui me mexer foram maio, com 16 treinos de 16, e agosto, com 24 dias de flexões em 27. Em setembro, com a mudança e o projeto atrasado, parei.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next" id="2027">
+  <div class="wrap cols">
+    <div class="side"><h2 class="t1">Para 2027</h2></div>
+    <div class="body">
+      <ul class="t2">
+        <li>Viajar para a Bahia</li>
+        <li>Comprar um celular novo</li>
+        <li>Fazer o curso de Barista Jr na Coffee Lab</li>
+      </ul>
+      <div class="prose"><p>O plano é concluir a graduação em junho de 2028 e chegar a uma reserva de R$ 40 mil até 2030. Para o começo de 2027, a pauta é a reposição da reserva e o exame de línguas da Fatec.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap"><p class="d2">Aos 20 anos consigo me ver como um jovem homem adulto. Pago tudo o que consumo com o suor do meu emprego.</p></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap sm"><span>João Luz</span><span>30 de dezembro de 2026</span></div>
+</footer>
+</body>
+</html>
