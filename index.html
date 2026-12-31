@@ -71,6 +71,7 @@ section{padding:var(--s9) 0;border-top:1px solid var(--line)}
 /* Capa */
 .cover{padding:var(--s10) 0 var(--s9);border:0}
 .cover h1{max-width:12ch}
+.cover .sub{margin-top:var(--s5);color:var(--steel)}
 .cover .lead{margin-top:var(--s6);max-width:34ch}
 .shift{width:100%;margin-top:var(--s9);border-collapse:collapse;text-align:left}
 .shift th,.shift td{border-top:1px solid var(--line);padding:var(--s4) var(--gutter) var(--s4) 0;vertical-align:top;font-weight:400}
@@ -158,6 +159,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
   .cover .in{animation:in var(--slow) var(--ease) both}
   .cover .in:nth-child(2){animation-delay:60ms}
   .cover .in:nth-child(3){animation-delay:120ms}
+  .cover .in:nth-child(4){animation-delay:180ms}
   @keyframes in{from{opacity:0;transform:translateY(8px)}}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -225,6 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(-
 <section class="cover">
   <div class="wrap">
     <h1 class="d1 in">2026: minha retrospectiva</h1>
+    <p class="t1 sub in" lang="la">Res ipsa loquitur</p>
     <p class="t2 lead in">2026 foi o ano em que passei a pagar tudo o que consumo com o suor do meu emprego.</p>
     <table class="shift in">
       <thead><tr><td></td><th scope="col">Em janeiro</th><th scope="col">Em dezembro</th></tr></thead>
